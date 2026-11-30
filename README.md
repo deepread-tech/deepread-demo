@@ -1,6 +1,6 @@
 # deepread-demo
 
-Working examples for the [DeepRead](https://www.deepread.tech) document AI API — OCR extraction, structured data, form filling, and PII redaction.
+Working examples for the [DeepRead](https://www.deepread.tech) document AI API — OCR extraction, structured data, document splitting, form filling, and PII redaction.
 
 ## Quick Start
 
@@ -45,6 +45,7 @@ cd curl && chmod +x *.sh
 | 04 | PII Redact | Redact names, SSNs, cards from documents (Enterprise plans; other plans get 402) | [04_pii_redact.py](python/04_pii_redact.py) | [04_pii_redact.mjs](node/04_pii_redact.mjs) | [04_pii_redact.sh](curl/04_pii_redact.sh) |
 | 05 | Webhook Server | Receive signed results via webhook | [05_webhook_server.py](python/05_webhook_server.py) | — | — |
 | 06 | Human Review | Have a person check and correct the extraction | [06_human_review.py](python/06_human_review.py) | — | — |
+| 07 | Split | Send one file that holds several documents; each one is found, typed and extracted | [07_split.py](python/07_split.py) | [05_split.mjs](node/05_split.mjs) | [05_split.sh](curl/05_split.sh) |
 
 ## Example Output
 
@@ -90,6 +91,7 @@ After: `Patient ██████████, SSN █████████�
 - **Free tier**: 2,000 pages/month, no credit card
 - **Pricing**: Free 2,000 pages a month; Extract $15, Deep Extract $35 and Deep Extract Fast $90 per 1,000 pages
 - **Engines**: send `pipeline=extract` or `pipeline=deep-extract`
+- **Split**: `POST /v1/split` with `document_types` splits a file that holds several documents and extracts each one; the engine's price plus $5 per 1,000 pages. Works with both engines; see [07_split.py](python/07_split.py)
 - **Speed**: optional `speed=fast` (Standard and Enterprise plans; Free gets a `402`). With `pipeline=deep-extract` it is Deep Extract Fast, about 2× faster at the same accuracy; with `pipeline=extract` it keeps the Extract price and mainly helps long documents. Omit it for standard speed
 - **Human review**: send `reviewer_email` and a person checks the result in DeepRead; see [06_human_review.py](python/06_human_review.py)
 - **Rate limits**: a `429` or `503` carries `Retry-After`; the examples wait that long and poll again
